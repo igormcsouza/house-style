@@ -35,7 +35,8 @@ def main():
         data = json.load(sys.stdin)
     except ValueError:
         data = {}
-    cwd = data.get("cwd") or os.getcwd()
+    agy = cfg.is_antigravity(data)
+    cwd = cfg.hook_cwd(data, os.getcwd())
     root = str(cfg.ROOT)
     conf = cfg.load(cwd)
     if conf:
@@ -50,8 +51,15 @@ def main():
             "the standard UI/backend/MCP style applied, suggest running /house-style:init. Otherwise ignore."
         )
     else:
+        if agy:
+            print("{}")
         return 0
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": ctx}}))
+    out = (
+        {"injectSteps": [{"systemMessage": {"systemMessage": ctx}}]}
+        if agy
+        else {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": ctx}}
+    )
+    print(json.dumps(out))
     return 0
 
 

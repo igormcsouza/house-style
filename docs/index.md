@@ -20,7 +20,7 @@ Projects without `.house-style.json` are never touched.
 <div class="grid cards" markdown>
 
 - **[Install](getting-started/install.md)**: two commands and auto-update.
-- **[Guide](guide/index.md)**: init, audit, release.
+- **[Guide](guide/index.md)**: init, audit, release, gru.
 - **[The standard](standard/core.md)**: every rule, one page per area.
 - **[Contributing](project/contributing.md)**: add a rule or an accent.
 

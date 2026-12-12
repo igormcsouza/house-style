@@ -43,6 +43,7 @@ nav:
       - Init a project: guide/init.md
       - Audit: guide/audit.md
       - Release: guide/release.md
+      - Gru (task routing): guide/gru.md
       - How it stays active: guide/hooks.md
   - Standard:
       - Core (injected every session): standard/core.md

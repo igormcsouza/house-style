@@ -5,7 +5,7 @@ Claude Code plugin: one UI/UX, a11y, backend, MCP+OAuth, docs and release standa
 ## Layout
 - `rules/`: the standard (core.md is injected every session; the rest is read on demand).
 - `lib/`: `tokens.py` (accents, contrast, CSS/preset), `checks.py` (per-file violation + security rules), `hygiene.py` (repo docs/release checks), `project.py` (uv, pytest/vitest 100%, FastAPI layout, Compose, ports, CDK, e2e, login/CORS port refs), `ports.py` (fixed port blocks), `cfg.py`.
-- `hooks/`: SessionStart, UserPromptSubmit, PreToolUse guard. `scripts/`: build.py, brand.py, scaffold.py, ports.py, audit.py (`--deep`, `--workspace`), release.py. `skills/`: house-style, init, audit, release. `templates/`: scaffolds.
+- `hooks/`: SessionStart, UserPromptSubmit, PreToolUse guard. `scripts/`: build.py, brand.py, scaffold.py, ports.py, audit.py (`--deep`, `--workspace`), release.py. `skills/`: house-style, init, audit, release, gru. `templates/`: scaffolds.
 
 ## Commands
 - Everything: `uv sync && uv run ruff check . && uv run ruff format --check . && uv run pytest` (pytest enforces 100% coverage) and `claude plugin validate .`

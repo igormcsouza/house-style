@@ -39,18 +39,31 @@ TOPICS = (
 def main():
     try:
         data = json.load(sys.stdin)
-        conf = cfg.load(data.get("cwd", "."))
-        if not conf:
+        agy = cfg.is_antigravity(data)
+        if agy and data.get("invocationNum", 0) != 0:
+            print("{}")
             return 0
-        prompt = data.get("prompt", "").lower()
+        conf = cfg.load(cfg.hook_cwd(data, "."))
+        if not conf:
+            if agy:
+                print("{}")
+            return 0
+        prompt = (data.get("lastUserInput", "") if agy else data.get("prompt", "")).lower()
         files = [f for rx, f in TOPICS if re.search(rx, prompt)]
     except Exception:
         return 0
     if not files:
+        if agy:
+            print("{}")
         return 0
     paths = ", ".join(f"{cfg.ROOT}/rules/{f}" for f in dict.fromkeys(files))
     msg = f"house-style is active: before deciding anything visual, structural or auth-related, read {paths} and follow it. Steer any conflicting choice back to the standard."
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg}}))
+    out = (
+        {"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}
+        if agy
+        else {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg}}
+    )
+    print(json.dumps(out))
     return 0
 
 

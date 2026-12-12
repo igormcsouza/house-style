@@ -173,3 +173,100 @@ def test_hooks_json_points_at_existing_scripts():
             for h in entry["hooks"]:
                 script = h["command"].split("${CLAUDE_PLUGIN_ROOT}/")[1].rstrip('"')
                 assert os.path.isfile(ROOT / script)
+
+
+# --- antigravity hooks -------------------------------------------------------------------------------------------
+def test_antigravity_guard_allows_unopted_and_compliant_and_denies_violations(stdin, tmp_path, capsys):
+    # Unopted project -> decision: allow
+    payload = {
+        "conversationId": "c1",
+        "hookEventName": "PreToolUse",
+        "toolCall": {"id": "t1", "name": "write_file", "args": {"Path": str(tmp_path / "a.tsx"), "Content": BAD}},
+    }
+    assert run_guard(stdin, payload) == 0
+    assert json.loads(capsys.readouterr().out) == {"decision": "allow"}
+
+    # Opted-in project with violation -> exit 0 + decision: deny
+    optin(tmp_path)
+    assert run_guard(stdin, payload) == 0
+    res = json.loads(capsys.readouterr().out)
+    assert res["decision"] == "deny"
+    assert "[color]" in res["reason"]
+    assert "[emoji]" in res["reason"]
+
+    # Opted-in multi-edit violation
+    multi = {
+        "conversationId": "c1",
+        "hookEventName": "PreToolUse",
+        "toolCall": {
+            "id": "t2",
+            "name": "edit_file",
+            "args": {"Path": str(tmp_path / "b.css"), "Edits": [{"Target": "a", "Replacement": "color: #abc123"}]},
+        },
+    }
+    assert run_guard(stdin, multi) == 0
+    assert json.loads(capsys.readouterr().out)["decision"] == "deny"
+
+    # Opted-in compliant edit -> decision: allow
+    ok = {
+        "conversationId": "c1",
+        "hookEventName": "PreToolUse",
+        "toolCall": {
+            "id": "t3",
+            "name": "edit_file",
+            "args": {"Path": str(tmp_path / "a.tsx"), "Replacement": "<div className='text-foreground' />"},
+        },
+    }
+    assert run_guard(stdin, ok) == 0
+    assert json.loads(capsys.readouterr().out) == {"decision": "allow"}
+
+
+def test_antigravity_session_start_injects_or_returns_empty_json(stdin, capsys, tmp_path):
+    base = {"conversationId": "c1", "workspacePaths": [str(tmp_path)], "hookEventName": "SessionStart"}
+    assert json.loads(start(stdin, capsys, base)) == {}
+    optin(tmp_path)
+    res = json.loads(start(stdin, capsys, base))
+    msg = res["injectSteps"][0]["systemMessage"]["systemMessage"]
+    assert "accent=teal" in msg
+    assert str(ROOT) in msg
+
+
+def test_antigravity_pre_invocation_gates_on_invocation_num_zero(stdin, capsys, tmp_path):
+    base = {
+        "conversationId": "c1",
+        "workspacePaths": [str(tmp_path)],
+        "hookEventName": "PreInvocation",
+        "invocationNum": 0,
+        "lastUserInput": "style the button color",
+    }
+    # Not opted in -> {}
+    stdin(base)
+    assert prompt_submit.main() == 0
+    assert json.loads(capsys.readouterr().out) == {}
+
+    optin(tmp_path)
+    # invocationNum > 0 -> skipped with {}
+    stdin({**base, "invocationNum": 2})
+    assert prompt_submit.main() == 0
+    assert json.loads(capsys.readouterr().out) == {}
+
+    # invocationNum == 0 with non-matching prompt -> {}
+    stdin({**base, "lastUserInput": "rename a variable"})
+    assert prompt_submit.main() == 0
+    assert json.loads(capsys.readouterr().out) == {}
+
+    # invocationNum == 0 with matching prompt -> injectSteps
+    stdin(base)
+    assert prompt_submit.main() == 0
+    res = json.loads(capsys.readouterr().out)
+    assert "ui.md" in res["injectSteps"][0]["systemMessage"]["systemMessage"]
+
+
+def test_antigravity_hooks_json_points_at_existing_scripts():
+    spec = json.loads((ROOT / "hooks" / "antigravity.json").read_text())["house-style"]
+    handlers = [*spec["SessionStart"], *spec["PreInvocation"]]
+    for group in spec["PreToolUse"]:
+        handlers.extend(group["hooks"])
+    for h in handlers:
+        script = h["command"].split("}/")[1].rstrip('"')
+        assert os.path.isfile(ROOT / script)

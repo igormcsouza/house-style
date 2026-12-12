@@ -1,0 +1,30 @@
+{
+  "house-style": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 \"${HOUSE_STYLE_ROOT:-$HOME/Projects/house-style}/hooks/session_start.py\"",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 \"${HOUSE_STYLE_ROOT:-$HOME/Projects/house-style}/hooks/prompt_submit.py\"",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${HOUSE_STYLE_ROOT:-$HOME/Projects/house-style}/hooks/guard.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

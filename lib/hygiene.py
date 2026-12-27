@@ -39,8 +39,8 @@ def _agents(root):
         out.append("AGENTS.md missing (templates/AGENTS.md)")
     elif len(agents.read_text(errors="ignore").splitlines()) > AGENTS_MAX_LINES:
         out.append("AGENTS.md > 200 lines; keep only what the code cannot say")
-    if claude.is_file() and claude.read_text().strip() != "@AGENTS.md":
-        out.append("CLAUDE.md should contain only `@AGENTS.md` (move content into AGENTS.md)")
+    if claude.is_file():
+        out.append("CLAUDE.md present: AGENTS.md is the only instruction file (move content there, delete it)")
     return out
 
 

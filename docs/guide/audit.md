@@ -6,7 +6,7 @@
 |---|---|
 | Code | Hard-coded colors, emoji icons, banned UI/icon libs, hidden scrollbars, missing `alt`/focus, fonts; `unittest` in tests |
 | Security | CORS `*`, `debug=True`, `verify=False`, `shell=True`, `eval`, string SQL, `pickle`, unsigned JWT, hard-coded secrets |
-| Docs and release | README, AGENTS.md, CLAUDE.md, CONTRIBUTING, CHANGELOG, LICENSE, `vX.Y.Z` tags, unpinned plugin version |
+| Docs and release | README, AGENTS.md, stray CLAUDE.md, CONTRIBUTING, CHANGELOG, LICENSE, `vX.Y.Z` tags, unpinned plugin version |
 | Project | `uv` + `uv.lock`, pytest at 100% coverage, vitest/jest thresholds, FastAPI domain packages, Compose, fixed ports, CDK in Python, Playwright e2e |
 | Login after a port change | Lines naming a local port in a login or CORS context (Cognito callbacks, `allow_origins`, base URLs) |
 

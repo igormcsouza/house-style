@@ -7,7 +7,7 @@ Write for two readers: a human skimming for 30 seconds, and an agent that has on
 |---|---|---|
 | `README.md` | What it is, why, how to start | Template `templates/README.md`. First screen answers what / why / how to run |
 | `docs/ARCHITECTURE.md`, `docs/STYLEGUIDE.md` | Decisions; look and wording | See `engineering.md` |
-| `AGENTS.md` | Instructions for AI agents (and humans) | Template `templates/AGENTS.md`. `CLAUDE.md` contains only `@AGENTS.md` |
+| `AGENTS.md` | Instructions for AI agents (and humans) | Template `templates/AGENTS.md`. No `CLAUDE.md` |
 | `CONTRIBUTING.md` | Setup, checks, branch/commit/PR rules | Libraries, plugins, anything public. Template provided |
 | `CHANGELOG.md` | Release history | Keep a Changelog; written by `scripts/release.py`, never by hand at release time. See `releasing.md` |
 | `LICENSE` | MIT unless told otherwise | |

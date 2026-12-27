@@ -24,7 +24,7 @@ Project standards (rules/python.md, infra.md, testing.md, security.md)
 
 Docs and releases (rules/docs.md, rules/releasing.md)
 - README: icon + H1 + one bold sentence, badges (max 5), Why, Install/Quickstart (tested commands), Usage table, How it works, Docs/Contributing/License. No emoji in headings. <= 200 lines, depth goes to docs/ (mkdocs-material).
-- AGENTS.md: Layout, Commands, Conventions, Hard stops, Gotchas; <= 150 lines, only what code cannot say. CLAUDE.md is just `@AGENTS.md`. CONTRIBUTING.md + CHANGELOG.md (Keep a Changelog) + LICENSE (MIT).
+- AGENTS.md: Layout, Commands, Conventions, Hard stops, Gotchas; <= 150 lines, only what code cannot say. No CLAUDE.md. CONTRIBUTING.md + CHANGELOG.md (Keep a Changelog) + LICENSE (MIT).
 - Commits are Conventional Commits with PR number; branches `<type>/<issue>-<kebab>`; squash-merge.
 - Versions: SemVer, tags `vX.Y.Z`. Never bump versions or edit CHANGELOG by hand: use `/house-style:release` (it plans from commits, bumps all version files, commits on a release branch). Merging and app deploys follow the engineering guardrails (rules/engineering.md); `gh release create` needs the user's OK. Publish only from a GitHub Release, never from a laptop.
 

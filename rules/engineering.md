@@ -65,7 +65,7 @@ Manual deploy, pre-authorized for the commit you merged (it overrides a repo's o
 | `docs/ARCHITECTURE.md` | Decisions and reasons: layout, data, auth, integrations, infra, CI/CD, testing |
 | `docs/STYLEGUIDE.md` | Look, copy, behavior: tokens, components, states, wording, accessibility. No UI: API names, errors, CLI output, doc wording |
 
-`CLAUDE.md` is exactly `@AGENTS.md`: rules in two places drift. Follow the docs instead of deciding again; a PR that changes a decision updates the doc. A doc `AGENTS.md` does not link does not drive decisions. Existing project: write down what the code does today ("reason not recorded" when unknown), and rename an equivalent doc instead of adding a second.
+No `CLAUDE.md`: Claude Code (2.1.281+), Codex and Antigravity read `AGENTS.md` itself, and a `CLAUDE.md` hides it. Follow the docs instead of deciding again; a PR that changes a decision updates the doc. A doc `AGENTS.md` does not link does not drive decisions. Existing project: write down what the code does today ("reason not recorded" when unknown), and rename an equivalent doc instead of adding a second.
 
 ## Monthly audit
 
@@ -80,4 +80,4 @@ About once a month per project, read-only (only `describe`/`get`/`list` on the c
 
 ## Adopting it in a repo
 
-One PR: `.house-style.json` (`{"name": "<repo>", "scope": "engineering"}` for guardrails only), the guardrails block near the top of `AGENTS.md`, rewrite or delete every line that contradicts it (grep for "owner", "PO", "hard stop", "CI green", "never push", "deploy"), `CLAUDE.md` = `@AGENTS.md`, the four docs, `.pre-commit-config.yaml`, pipelines as above, "Always suggest updating pull request branches" on. `/house-style:audit` must report the standard clean.
+One PR: `.house-style.json` (`{"name": "<repo>", "scope": "engineering"}` for guardrails only), the guardrails block near the top of `AGENTS.md`, rewrite or delete every line that contradicts it (grep for "owner", "PO", "hard stop", "CI green", "never push", "deploy"), no `CLAUDE.md`, the four docs, `.pre-commit-config.yaml`, pipelines as above, "Always suggest updating pull request branches" on. `/house-style:audit` must report the standard clean.

@@ -82,12 +82,8 @@ def docs(o, a):
                 text = text.replace('<img src="brand/icon.svg" alt="" width="56" align="left">\n\n', "")
         o.put(rel, text)
     claude = d / "CLAUDE.md"
-    if not claude.exists():
-        o.put("CLAUDE.md", "@AGENTS.md\n")
-    elif claude.read_text().strip() != "@AGENTS.md":
-        o.notes.append(
-            "CLAUDE.md exists with its own content: move it into AGENTS.md, then make CLAUDE.md just `@AGENTS.md`"
-        )
+    if claude.exists():
+        o.notes.append("CLAUDE.md exists: move its content into AGENTS.md, then delete it")
     lic = (Path(__file__).resolve().parent.parent / "LICENSE").read_text()
     o.put("LICENSE", lic.replace("2026 Igor Souza", f"{datetime.date.today().year} {a.author}"))
 

@@ -173,7 +173,7 @@ def test_docs_fill_placeholders_and_pass_hygiene(sc, tmp_path):
     assert "## Documentation" not in readme
     assert "brand/icon.svg" not in readme
     assert "Me" in (tmp_path / "LICENSE").read_text()
-    assert (tmp_path / "CLAUDE.md").read_text().strip() == "@AGENTS.md"
+    assert not (tmp_path / "CLAUDE.md").exists()
     assert hygiene.check_repo(tmp_path) == []
 
 
@@ -185,12 +185,10 @@ def test_docs_keep_icon_and_docs_badge_when_available(sc, tmp_path):
     assert "badge/docs" in readme
 
 
-def test_docs_leave_a_custom_claude_md_alone(sc, tmp_path):
+def test_docs_leave_an_existing_claude_md_alone(sc, tmp_path):
     write(tmp_path, {"CLAUDE.md": "old stuff"})
-    assert "move it into AGENTS.md" in sc("docs", "--author", "Me")
+    assert "move its content into AGENTS.md" in sc("docs", "--author", "Me")
     assert (tmp_path / "CLAUDE.md").read_text() == "old stuff"
-    write(tmp_path, {"CLAUDE.md": "@AGENTS.md\n"})
-    assert "move it into" not in sc("docs", "--author", "Me")
 
 
 def test_git_user_fallback(monkeypatch):

@@ -7,7 +7,7 @@ from conftest import ROOT, git, write
 def good_repo(tmp_path):
     for src in ("README.md", "AGENTS.md"):
         write(tmp_path, {src: (ROOT / "templates" / src).read_text()})
-    write(tmp_path, {"LICENSE": "MIT", "CLAUDE.md": "@AGENTS.md\n"})
+    write(tmp_path, {"LICENSE": "MIT"})
     write(tmp_path, {"docs/ARCHITECTURE.md": "x", "docs/STYLEGUIDE.md": "x", ".pre-commit-config.yaml": "repos: []"})
     return tmp_path
 
@@ -40,7 +40,7 @@ def test_agents_too_long_and_claude_md_content(tmp_path):
     write(good_repo(tmp_path), {"AGENTS.md": "x\n" * 250, "CLAUDE.md": "lots of stuff"})
     m = msgs(tmp_path)
     assert "AGENTS.md > 200" in m
-    assert "CLAUDE.md should contain only" in m
+    assert "CLAUDE.md present" in m
 
 
 def test_tags_and_changelog(tmp_path):

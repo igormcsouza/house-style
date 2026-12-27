@@ -11,7 +11,10 @@ IDENT = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME"
 
 @pytest.fixture(autouse=True)
 def git_identity(monkeypatch):
-    """CI runners have no git identity; tests that commit need one."""
+    """CI runners have no git identity; tests that commit need one. Under a git hook, GIT_DIR and friends
+    point at the real repo: drop them so tests only touch their tmp_path."""
+    for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR"):
+        monkeypatch.delenv(k, raising=False)
     for k, v in IDENT.items():
         monkeypatch.setenv(k, v)
 

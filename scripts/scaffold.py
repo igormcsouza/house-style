@@ -67,6 +67,9 @@ def docs(o, a):
         ("CONTRIBUTING.md", "CONTRIBUTING.md"),
         ("CHANGELOG.md", "CHANGELOG.md"),
         (".github/pull_request_template.md", "release/pull_request_template.md"),
+        ("docs/ARCHITECTURE.md", "standard/ARCHITECTURE.md"),
+        ("docs/STYLEGUIDE.md", "standard/STYLEGUIDE.md"),
+        (".pre-commit-config.yaml", "standard/pre-commit-config.yaml"),
     ):
         text = fill((T / src).read_text(), a)
         if src == "README.md":

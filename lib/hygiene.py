@@ -10,6 +10,7 @@ TAG = re.compile(r"^v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$")
 README_MAX_LINES = 250  # reported at 250, the target is 200
 AGENTS_MAX_LINES = 200
 INSTALL_HEADING = re.compile(r"##\s+(Install|Quickstart|Run locally|Getting started)", re.I)
+GUARDRAILS = Path(__file__).resolve().parent.parent / "templates" / "guardrails.md"
 PINNED = "plugin.json pins `version`: installed copies only update when it changes. Omit it so every commit is a new version (rules/releasing.md)"
 
 
@@ -43,6 +44,16 @@ def _agents(root):
     return out
 
 
+def _engineering(root):
+    """The guardrails block, verbatim, plus the files it relies on (rules/engineering.md)."""
+    out = []
+    agents = root / "AGENTS.md"
+    if agents.is_file() and GUARDRAILS.read_text().strip() not in agents.read_text(errors="ignore"):
+        out.append("AGENTS.md lacks the current guardrails block (paste templates/guardrails.md)")
+    needed = ("docs/ARCHITECTURE.md", "docs/STYLEGUIDE.md", ".pre-commit-config.yaml")
+    return out + [f"{rel} missing (rules/engineering.md)" for rel in needed if not (root / rel).is_file()]
+
+
 def _tags(root):
     r = subprocess.run(["git", "tag", "--list"], cwd=root, capture_output=True, text=True)
     tags = [t for t in r.stdout.split() if t]
@@ -68,4 +79,4 @@ def _plugin_manifest(root):
 def check_repo(root):
     root = Path(root)
     license_msg = [] if (root / "LICENSE").is_file() else ["LICENSE missing"]
-    return _readme(root) + _agents(root) + license_msg + _tags(root) + _plugin_manifest(root)
+    return _readme(root) + _agents(root) + _engineering(root) + license_msg + _tags(root) + _plugin_manifest(root)

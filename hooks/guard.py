@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse (Edit|Write|MultiEdit): block writes that break house-style, so Claude self-corrects.
+"""PreToolUse (Edit|Write|MultiEdit|Bash): block writes and git commands that break house-style.
 Only active inside a project that opted in with .house-style.json."""
 
 import json
@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import cfg
 import checks
+import gitguard
 
 
 def new_text(tool_input):
@@ -23,21 +24,27 @@ def target_path(tool_input):
     return tool_input.get("file_path") or tool_input.get("Path") or tool_input.get("TargetFile") or ""
 
 
+def command_of(tool_input):
+    return tool_input.get("command") or tool_input.get("CommandLine") or ""
+
+
 def main():
     try:
         data = json.load(sys.stdin)
         agy = cfg.is_antigravity(data)
         ti = data.get("toolCall", {}).get("args", {}) if agy else data.get("tool_input", {})
-        path = target_path(ti)
-        if not path or not cfg.find(Path(path).parent):
-            if agy:
-                print(json.dumps({"decision": "allow"}))
-            return 0
-        found = checks.check(path, new_text(ti))
+        command, path = command_of(ti), target_path(ti)
+        cwd = cfg.hook_cwd(data, ".")
+        conf = cfg.load(Path(path).parent if path else cwd)
+        found = []
+        if conf and command:
+            found = gitguard.check(command, cwd)
+        elif conf and path and conf.get("scope") != "engineering":
+            found = checks.check(path, new_text(ti))
     except Exception:  # a broken guard must never block work
         return 0
     if found:
-        msg = checks.format_violations(path, found)
+        msg = gitguard.message(found) if command else checks.format_violations(path, found)
         if agy:
             print(json.dumps({"decision": "deny", "reason": msg}))
             return 0

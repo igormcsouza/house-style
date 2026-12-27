@@ -58,5 +58,6 @@ nav:
       - Security: standard/security.md
       - Documentation: standard/docs.md
       - Releasing: standard/releasing.md
+      - Engineering (merge, deploy, audit): standard/engineering.md
   - Project:
       - Contributing: project/contributing.md

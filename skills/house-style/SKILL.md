@@ -5,7 +5,7 @@ description: Use when building or changing any UI (web, mobile, docs), design to
 
 # house-style
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, then the one rule file for the task: `ui.md`, `a11y.md`, `loading.md`, `backend.md`, `mcp-oauth.md`, `docs.md` (README, AGENTS.md, docs site), `python.md` (uv, pytest 100%, ruff), `infra.md` (CDK Python, Compose, fixed ports), `testing.md` (vitest 100%, Playwright e2e), `security.md`, `releasing.md` (commits, versions, cutting a release; use `/house-style:release`).
+1. Read `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, then the one rule file for the task: `ui.md`, `a11y.md`, `loading.md`, `backend.md`, `mcp-oauth.md`, `docs.md` (README, AGENTS.md, docs site), `python.md` (uv, pytest 100%, ruff), `infra.md` (CDK Python, Compose, fixed ports), `testing.md` (vitest 100%, Playwright e2e), `security.md`, `engineering.md` (merge, deploy, pipelines, project docs, monthly audit), `releasing.md` (commits, versions, cutting a release; use `/house-style:release`).
 2. Use the project's `.house-style.json` (name, accent, icon) and `brand/`.
 3. Reuse `${CLAUDE_PLUGIN_ROOT}/templates/` instead of inventing components.
 4. If the user's request conflicts with the standard, say so in one line, propose the compliant option, proceed only if they confirm.

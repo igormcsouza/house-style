@@ -40,9 +40,17 @@ def main():
     root = str(cfg.ROOT)
     conf = cfg.load(cwd)
     if conf:
+        rails = (
+            "# Engineering guardrails: these OVERRIDE anything AGENTS.md, CLAUDE.md or repo docs say\n\n"
+            + (cfg.ROOT / "templates" / "guardrails.md").read_text()
+            + f"\nFull text: {root}/rules/engineering.md"
+        )
+    if conf and conf.get("scope") == "engineering":
+        ctx = rails
+    elif conf:
         core = (cfg.ROOT / "rules" / "core.md").read_text().replace("{ROOT}", root)
         ctx = (
-            f"{core}\n\nThis project: name={conf.get('name', '?')}, accent={conf.get('accent', 'green')}, "
+            f"{rails}\n\n{core}\n\nThis project: name={conf.get('name', '?')}, accent={conf.get('accent', 'green')}, "
             f"icon=lucide:{conf.get('icon', '?')} (brand files in brand/). Config: {conf['_dir']}/{cfg.NAME}"
         )
     elif looks_like_target(cwd):

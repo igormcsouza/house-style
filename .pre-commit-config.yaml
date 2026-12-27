@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check and format
+        entry: bash -c 'uv run ruff check . && uv run ruff format --check .'
+        language: system
+        pass_filenames: false
+      - id: pytest
+        name: pytest (100% coverage)
+        entry: uv run pytest -q
+        language: system
+        pass_filenames: false

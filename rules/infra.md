@@ -3,7 +3,7 @@
 ## AWS => CDK in Python
 - Deploying to AWS means AWS CDK **in Python** (`infra/`, `cdk.json`, `aws-cdk-lib` in `pyproject.toml`, managed with uv). No TypeScript CDK, Terraform, Serverless, SAM or hand-written CloudFormation.
 - One stack per concern; config from env/context, never hard-coded account ids or secrets; least-privilege IAM (no `*` actions/resources); encryption on, public access off by default; removal policy explicit; tags on every stack.
-- Tests: CDK assertions (`Template.from_stack`) for IAM, public exposure and resource counts, counted in the 100% gate. Prod deploys are a hard stop (user OK); GitHub Actions use OIDC, no stored AWS keys.
+- Tests: CDK assertions (`Template.from_stack`) for IAM, public exposure and resource counts, counted in the 100% gate. Deploys follow `engineering.md`; GitHub Actions use OIDC, no stored AWS keys.
 
 ## Everything runs with Docker Compose
 - `docker-compose.yml` at the root brings the whole app up with ONE command (`docker compose up`): api, web, db/localstack, mocks for auth. No manual steps beyond copying `.env.example`.

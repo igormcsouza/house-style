@@ -8,6 +8,7 @@ def good(tmp_path):
     for src in ("README.md", "AGENTS.md"):
         write(tmp_path, {src: (ROOT / "templates" / src).read_text()})
     write(tmp_path, {"LICENSE": "MIT", "CLAUDE.md": "@AGENTS.md\n"})
+    write(tmp_path, {"docs/ARCHITECTURE.md": "x", "docs/STYLEGUIDE.md": "x", ".pre-commit-config.yaml": "repos: []"})
     return tmp_path
 
 

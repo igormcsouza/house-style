@@ -29,9 +29,9 @@ There is no pinned `version`: every merge to `main` is a new plugin version (its
 |---|---|
 | `SessionStart` hook | Injects the core rules + the project's accent/icon into every session (also after `/clear` and compaction) |
 | `UserPromptSubmit` hook | When a prompt touches UI, loading, a11y, auth, API or docs, points Claude to the matching `rules/*.md` |
-| `PreToolUse` guard (`Edit\|Write\|MultiEdit`) | Blocks edits with hard-coded colors, emoji icons, MUI/Emotion/other icon packs, hidden scrollbars, missing `alt`, removed focus, non-Geist fonts, `mcp.server.fastmcp`, hand-rolled OAuth routes. Claude sees the reason and rewrites |
+| `PreToolUse` guard (`Edit\|Write\|MultiEdit`) | Blocks `--no-verify`, force push and pushes to `main`, and edits with hard-coded colors, emoji icons, MUI/Emotion/other icon packs, hidden scrollbars, missing `alt`, removed focus, non-Geist fonts, `mcp.server.fastmcp`, hand-rolled OAuth routes. Claude sees the reason and rewrites |
 | Skills | `house-style` (auto), `init` (`/house-style:init`), `audit` (`/house-style:audit`), `release` (`/house-style:release`), `gru` (`/house-style:gru`, T3 task routing across models/providers) |
-Hooks only act where `.house-style.json` exists, so old projects are untouched until you run `init`. Deliberate exception: `house-style: allow <reason>` on that line.
+`"scope": "engineering"` in `.house-style.json` turns on only the merge/deploy guardrails (`rules/engineering.md`), no UI rules. Hooks only act where `.house-style.json` exists, so old projects are untouched until you run `init`. Deliberate exception: `house-style: allow <reason>` on that line.
 
 ## What is the standard
 - **Look**: neutral zinc + one accent (green default; blue, red, violet, amber, teal), 10px radius, Geist, light + dark, Lucide icons only, project icon (Lucide glyph on accent tile) for favicon / app icon / docs logo.
@@ -45,6 +45,9 @@ Read `rules/`.
 `rules/` the standard · `lib/` tokens + checks + hygiene · `scripts/` build.py (tokens), brand.py (icons), scaffold.py (templates), audit.py, release.py · `hooks/` · `skills/` · `templates/` (nextjs, expo, fastapi, fastmcp, mkdocs, README/AGENTS/CONTRIBUTING/CHANGELOG, release workflows).
 
 ## Develop
+### Local gates (run before every commit)
+`uv tool install pre-commit && pre-commit install`, then `pre-commit run --all-files`: `ruff` (lint and format) and `pytest` (100% coverage), on every change. Never `--no-verify`.
+
 `uv sync && uv run ruff check . && uv run ruff format --check . && uv run pytest` (100% coverage enforced; stdlib only for hooks/scripts/lib). Templates under `templates/fastmcp`, `templates/fastapi`, and `templates/cdk` have their own pytest suites (`uv sync && uv run pytest`).
 Add an accent: one line in `lib/tokens.py` `ACCENTS` (`python3 scripts/build.py --check` validates contrast).
 

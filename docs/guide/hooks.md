@@ -5,6 +5,7 @@
 | `SessionStart` hook | Injects the [core rules](../standard/core.md) plus the project's accent and icon into every session, also after `/clear` and compaction |
 | `UserPromptSubmit` / `PreInvocation` hook | When a prompt touches UI, loading, a11y, auth, API or docs, points the agent to the matching rule page |
 | `PreToolUse` guard (`Edit\|Write\|MultiEdit` or `edit_file\|write_file`) | Blocks edits with hard-coded colors, emoji icons, banned icon packs, hidden scrollbars, missing `alt`, removed focus, non-Geist fonts, `mcp.server.fastmcp`, hand-rolled OAuth routes. The agent sees the reason and rewrites |
+| Engineering guardrails | Merge and deploy rules injected above everything `AGENTS.md` says; `git commit --no-verify`, force push and push to `main` are blocked. `"scope": "engineering"` turns on only this |
 | Skills | `house-style` (automatic), `init`, `audit`, `release`, `gru` |
 
 Hooks only act where `.house-style.json` exists, so old projects are untouched until you run `init`. Hooks fail open: an error in a hook never blocks your work.

@@ -44,7 +44,7 @@ def main():
             print("{}")
             return 0
         conf = cfg.load(cfg.hook_cwd(data, "."))
-        if not conf:
+        if not conf or conf.get("scope") == "engineering":
             if agy:
                 print("{}")
             return 0

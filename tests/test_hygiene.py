@@ -8,6 +8,7 @@ def good_repo(tmp_path):
     for src in ("README.md", "AGENTS.md"):
         write(tmp_path, {src: (ROOT / "templates" / src).read_text()})
     write(tmp_path, {"LICENSE": "MIT", "CLAUDE.md": "@AGENTS.md\n"})
+    write(tmp_path, {"docs/ARCHITECTURE.md": "x", "docs/STYLEGUIDE.md": "x", ".pre-commit-config.yaml": "repos: []"})
     return tmp_path
 
 
@@ -65,3 +66,11 @@ def test_pinned_plugin_version_is_flagged(tmp_path):
     assert "pins `version`" not in msgs(tmp_path)
     write(tmp_path, {".claude-plugin/plugin.json": "{broken"})
     assert "not valid JSON" in msgs(tmp_path)
+
+
+def test_missing_guardrails_and_standard_files(tmp_path):
+    write(good_repo(tmp_path), {"AGENTS.md": "# x\n"})
+    (tmp_path / "docs" / "STYLEGUIDE.md").unlink()
+    m = msgs(tmp_path)
+    assert "lacks the current guardrails block" in m
+    assert "docs/STYLEGUIDE.md missing" in m

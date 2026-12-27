@@ -6,6 +6,7 @@ Write for two readers: a human skimming for 30 seconds, and an agent that has on
 | File | Purpose | Notes |
 |---|---|---|
 | `README.md` | What it is, why, how to start | Template `templates/README.md`. First screen answers what / why / how to run |
+| `docs/ARCHITECTURE.md`, `docs/STYLEGUIDE.md` | Decisions; look and wording | See `engineering.md` |
 | `AGENTS.md` | Instructions for AI agents (and humans) | Template `templates/AGENTS.md`. `CLAUDE.md` contains only `@AGENTS.md` |
 | `CONTRIBUTING.md` | Setup, checks, branch/commit/PR rules | Libraries, plugins, anything public. Template provided |
 | `CHANGELOG.md` | Release history | Keep a Changelog; written by `scripts/release.py`, never by hand at release time. See `releasing.md` |
@@ -27,7 +28,7 @@ Rules: headings are text only (no emoji, no ASCII art); code fences always carry
 
 ## AGENTS.md
 The agent's operating manual. Only what it cannot derive from the code, imperative, <= 150 lines.
-Sections, in this order:
+The guardrails block from `templates/guardrails.md` goes near the top, verbatim. Then, in this order:
 1. `# <Project>` + 2-3 lines: what it is and the stack.
 2. `## Layout`: where things live (only non-obvious paths).
 3. `## Commands`: exact one-liners for dev, test, lint, full check (`make check`/`./scripts/check.sh`).

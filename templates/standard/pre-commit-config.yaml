@@ -1,0 +1,10 @@
+# Every gate runs here before each commit. Add lint, typecheck, tests, build and e2e as `repo: local` hooks.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--unsafe]
+      - id: detect-private-key

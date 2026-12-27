@@ -40,6 +40,14 @@ When you start work here, run `gh issue list --label monthly-audit --state all -
 - UI: semantic tokens, Lucide icons, loading/empty/error states, WCAG 2.2 AA. Backend: FastAPI domain packages. MCP: `fastmcp` + OAuth discovery.
 - Docs change in the same PR as behavior. Releases via `/house-style:release`.
 
+## Local gates (run before every commit)
+
+`uv tool install pre-commit && pre-commit install`, then `pre-commit run --all-files`. Never `--no-verify`.
+
+| Hook id | Runs | Triggered by |
+|---|---|---|
+| `<id>` | <command> | <paths> |
+
 ## Hard stops (ask the user first)
 Changing prod auth, changing ports or auth callback/logout URLs (review login first), force push, deleting data, spending money, publishing a release. A normal deploy of merged code is not one (guardrail 2).
 

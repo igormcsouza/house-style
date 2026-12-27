@@ -39,6 +39,14 @@
 
 Full docs: <link>. Architecture and decisions: `docs/project/`.
 
+## Local gates (run before every commit)
+
+`uv tool install pre-commit && pre-commit install`, then `pre-commit run --all-files`. Never `--no-verify`.
+
+| Hook id | Runs | Triggered by |
+|---|---|---|
+| `<id>` | <command> | <paths> |
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Releases: see the changelog in [CHANGELOG.md](CHANGELOG.md).

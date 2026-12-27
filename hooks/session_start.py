@@ -45,6 +45,11 @@ def main():
             + (cfg.ROOT / "templates" / "guardrails.md").read_text()
             + f"\nFull text: {root}/rules/engineering.md"
         )
+        if not (Path(conf["_dir"]) / "AGENTS.md").is_file():
+            rails += (
+                "\n\nThis repo has no AGENTS.md. Ask the user to let you create it "
+                f"(template: {root}/templates/AGENTS.md) before other work."
+            )
     if conf and conf.get("scope") == "engineering":
         ctx = rails
     elif conf:

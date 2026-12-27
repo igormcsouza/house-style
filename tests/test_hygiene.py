@@ -74,3 +74,10 @@ def test_missing_guardrails_and_standard_files(tmp_path):
     m = msgs(tmp_path)
     assert "lacks the current guardrails block" in m
     assert "docs/STYLEGUIDE.md missing" in m
+
+
+def test_local_gates_section_required(tmp_path):
+    write(good_repo(tmp_path), {"AGENTS.md": "# x\n", "README.md": "# x\n## Local gates (run before every commit)\n"})
+    m = msgs(tmp_path)
+    assert 'AGENTS.md has no "Local gates' in m
+    assert 'README.md has no "Local gates' not in m

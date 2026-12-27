@@ -44,12 +44,19 @@ def _agents(root):
     return out
 
 
+LOCAL_GATES = re.compile(r"^#{2,}\s+Local gates", re.M | re.I)
+
+
 def _engineering(root):
     """The guardrails block, verbatim, plus the files it relies on (rules/engineering.md)."""
     out = []
     agents = root / "AGENTS.md"
     if agents.is_file() and GUARDRAILS.read_text().strip() not in agents.read_text(errors="ignore"):
         out.append("AGENTS.md lacks the current guardrails block (paste templates/guardrails.md)")
+    for rel in ("AGENTS.md", "README.md"):
+        f = root / rel
+        if f.is_file() and not LOCAL_GATES.search(f.read_text(errors="ignore")):
+            out.append(f'{rel} has no "Local gates (run before every commit)" section (rules/engineering.md)')
     needed = ("docs/ARCHITECTURE.md", "docs/STYLEGUIDE.md", ".pre-commit-config.yaml")
     return out + [f"{rel} missing (rules/engineering.md)" for rel in needed if not (root / rel).is_file()]
 

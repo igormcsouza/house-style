@@ -270,3 +270,10 @@ def test_antigravity_hooks_json_points_at_existing_scripts():
     for h in handlers:
         script = h["command"].split("}/")[1].rstrip('"')
         assert os.path.isfile(ROOT / script)
+
+
+def test_session_start_asks_for_a_missing_agents_md(stdin, capsys, tmp_path):
+    (tmp_path / ".house-style.json").write_text('{"scope": "engineering"}')
+    stdin({"cwd": str(tmp_path)})
+    assert session_start.main() == 0
+    assert "no AGENTS.md" in capsys.readouterr().out
